@@ -63,6 +63,110 @@
     - scene: scene.movie_mode
 
 # -----------------------------------------------------------------------------
+# PRESENCE
+# Uses Wi-Fi device tracker from the HA Companion App.
+# Update device_tracker.your_phone to match the entity HA assigns your phone
+# after installing the Companion App (Settings > Devices & Services > Mobile App).
+# -----------------------------------------------------------------------------
+
+- id: presence_arrive_pre_dawn
+  alias: "Presence | Arrive home — pre-dawn"
+  description: "Turn on dim lights when arriving home between 3am and sunrise"
+  trigger:
+    - platform: state
+      entity_id: person.Abhi
+      to: "home"
+  condition:
+    - condition: time
+      after: "03:00:00"
+    - condition: sun
+      before: sunrise
+  action:
+    - scene: scene.dim_night
+
+- id: presence_arrive_morning
+  alias: "Presence | Arrive home — morning"
+  description: "Turn on bright lights when arriving home between sunrise and noon"
+  trigger:
+    - platform: state
+      entity_id: person.Abhi
+      to: "home"
+  condition:
+    - condition: sun
+      after: sunrise
+    - condition: time
+      before: "12:00:00"
+  action:
+    - scene: scene.bright_day
+
+- id: presence_arrive_afternoon
+  alias: "Presence | Arrive home — afternoon"
+  description: "Turn on bright lights when arriving home between noon and sunset"
+  trigger:
+    - platform: state
+      entity_id: person.Abhi
+      to: "home"
+  condition:
+    - condition: time
+      after: "12:00:00"
+    - condition: sun
+      before: sunset
+      before_offset: "-00:30:00"
+  action:
+    - scene: scene.bright_day
+
+- id: presence_arrive_evening
+  alias: "Presence | Arrive home — evening"
+  description: "Turn on warm lights when arriving home after 30 min before sunset"
+  trigger:
+    - platform: state
+      entity_id: person.Abhi
+      to: "home"
+  condition:
+    - condition: sun
+      after: sunset
+      after_offset: "-00:30:00"
+    - condition: time  
+      before: "22:00:00"
+  action:
+    - scene: scene.evening_lights
+
+- id: presence_arrive_late_night
+  alias: "Presence | Arrive home — late night"
+  description: "Party lights when arriving home between 10pm and 3am"
+  trigger:
+    - platform: state
+      entity_id: person.Abhi
+      to: "home"
+  condition:
+    - condition: or
+      conditions:
+        - condition: time
+          after: "22:00:00"   # 10pm to midnight
+        - condition: time
+          before: "03:00:00"  # midnight to 3am
+  action:
+    - scene: scene.party_lights
+
+- id: presence_leave_home
+  alias: "Presence | Leave home"
+  description: "Turn off all lights when leaving. 5-min delay accounts for Wi-Fi lag."
+  trigger:
+    - platform: state
+      entity_id: person.Abhi
+      to: "not_home"
+      for: "00:05:00"
+  action:
+    - service: light.turn_off
+      target:
+        area_id: all
+    - service: switch.turn_off
+      target:
+        entity_id:
+          - switch.kasa_plug_1
+          - switch.kasa_plug_2
+
+# -----------------------------------------------------------------------------
 # VOICE / ANNOUNCEMENTS
 # -----------------------------------------------------------------------------
 
