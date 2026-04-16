@@ -1,0 +1,28 @@
+# =============================================================================
+# PACKAGE: Lighting
+# Covers Philips Hue bridge and all associated lights/LED strips.
+# Integration: Settings > Devices & Services > Add Integration > Philips Hue
+# The bridge is auto-discovered on your local network.
+# =============================================================================
+
+# No extra YAML config needed for Hue — it's fully UI-configurable.
+# This file is a placeholder for any light groups, template lights,
+# or input helpers related to lighting.
+
+input_boolean:
+  # Toggle used by automations to track whether movie mode is active
+  movie_mode_active:
+    name: Movie Mode Active
+    icon: mdi:movie-open
+
+input_select:
+  # Track the current lighting scene (for dashboard display)
+  current_lighting_scene:
+    name: Current Lighting Scene
+    options:
+      - Bright Day
+      - Evening Lights
+      - Movie Mode
+      - Off
+    initial: Bright Day
+    icon: mdi:theme-light-dark

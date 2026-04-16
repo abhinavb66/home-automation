@@ -1,0 +1,89 @@
+# =============================================================================
+# AUTOMATIONS
+# Managed here or via the HA UI (UI-created automations are appended below).
+# Each automation needs a unique id.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# LIGHTING
+# -----------------------------------------------------------------------------
+
+- id: lights_evening_warmdown
+  alias: "Lighting | Evening warm-down"
+  description: "Shift Hue lights to warm/dim after sunset"
+  trigger:
+    - platform: sun
+      event: sunset
+      offset: "00:30:00"
+  action:
+    - scene: scene.evening_lights
+
+- id: lights_off_midnight
+  alias: "Lighting | Lights off at midnight"
+  description: "Turn off all lights at midnight"
+  trigger:
+    - platform: time
+      at: "00:00:00"
+  action:
+    - service: light.turn_off
+      target:
+        area_id: all
+
+# -----------------------------------------------------------------------------
+# MEDIA
+# -----------------------------------------------------------------------------
+
+- id: media_firetv_on_lights_dim
+  alias: "Media | Dim lights when Fire TV starts playing"
+  description: "Dim living room lights when Fire TV begins playback"
+  trigger:
+    - platform: state
+      entity_id: media_player.fire_tv
+      to: "playing"
+  action:
+    - scene: scene.movie_mode
+
+- id: media_firetv_off_lights_restore
+  alias: "Media | Restore lights when Fire TV stops"
+  description: "Restore lights when Fire TV stops or is paused"
+  trigger:
+    - platform: state
+      entity_id: media_player.fire_tv
+      to: "idle"
+  action:
+    - scene: scene.evening_lights
+
+- id: media_roku_on_lights_dim
+  alias: "Media | Dim lights when Roku TV starts playing"
+  trigger:
+    - platform: state
+      entity_id: media_player.roku_tv
+      to: "playing"
+  action:
+    - scene: scene.movie_mode
+
+# -----------------------------------------------------------------------------
+# VOICE / ANNOUNCEMENTS
+# -----------------------------------------------------------------------------
+
+- id: voice_good_morning_announcement
+  alias: "Voice | Good morning announcement"
+  description: "Play a good morning TTS on Sonos at 8am on weekdays"
+  trigger:
+    - platform: time
+      at: "08:00:00"
+  condition:
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  action:
+    - service: tts.speak
+      target:
+        entity_id: media_player.sonos_beam
+      data:
+        message: "Good morning! Have a great day."
+        cache: false

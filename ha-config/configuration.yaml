@@ -1,0 +1,33 @@
+homeassistant:
+  name: Home
+  latitude: !secret home_latitude
+  longitude: !secret home_longitude
+  elevation: !secret home_elevation
+  unit_system: imperial
+  currency: USD
+  time_zone: America/New_York
+  country: US
+  packages:
+    lighting: !include packages/lighting.yaml
+    media:    !include packages/media.yaml
+    voice:    !include packages/voice.yaml
+    plugs:    !include packages/plugs.yaml
+
+# Load default integrations (includes frontend, history, logbook, etc.)
+default_config:
+
+# HTTP config
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 127.0.0.1
+
+# Automations, scripts, scenes
+automation: !include automations.yaml
+script:      !include scripts.yaml
+scene:       !include scenes.yaml
+
+# Lovelace dashboard (YAML mode)
+lovelace:
+  mode: yaml
+  resources: []

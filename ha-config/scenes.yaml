@@ -1,0 +1,46 @@
+# =============================================================================
+# SCENES
+# Define named lighting/device states to be called by automations or the UI.
+# entity_id values should match what HA discovers from your Hue bridge.
+# Update these once your real entity IDs are known.
+# =============================================================================
+
+- id: scene_evening_lights
+  name: Evening Lights
+  entities:
+    light.hue_living_room:
+      state: "on"
+      brightness: 120
+      color_temp: 400   # warm white (mireds)
+    light.hue_led_strip_1:
+      state: "on"
+      brightness: 80
+      color_temp: 400
+
+- id: scene_movie_mode
+  name: Movie Mode
+  entities:
+    light.hue_living_room:
+      state: "on"
+      brightness: 30
+      color_temp: 500   # very warm
+    light.hue_led_strip_1:
+      state: "on"
+      brightness: 20
+      color_temp: 500
+
+- id: scene_bright_day
+  name: Bright Day
+  entities:
+    light.hue_living_room:
+      state: "on"
+      brightness: 255
+      color_temp: 250   # cool white
+
+- id: scene_all_off
+  name: All Off
+  entities:
+    light.hue_living_room:
+      state: "off"
+    light.hue_led_strip_1:
+      state: "off"

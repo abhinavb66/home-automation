@@ -1,0 +1,54 @@
+# =============================================================================
+# SCRIPTS
+# Reusable action sequences called by automations or the UI.
+# =============================================================================
+
+announce_on_all_speakers:
+  alias: "Announce on all speakers"
+  description: "Send a TTS message to Sonos Beam and all Echo Dots"
+  fields:
+    message:
+      description: "The message to announce"
+      example: "Dinner is ready"
+  sequence:
+    - service: tts.speak
+      target:
+        entity_id:
+          - media_player.sonos_beam
+      data:
+        message: "{{ message }}"
+        cache: false
+    - service: notify.alexa_media
+      data:
+        message: "{{ message }}"
+        target:
+          - media_player.echo_dot_1
+          - media_player.echo_dot_2
+        data:
+          type: announce
+
+good_night:
+  alias: "Good night routine"
+  description: "Turn off all lights and media"
+  sequence:
+    - service: light.turn_off
+      target:
+        area_id: all
+    - service: media_player.turn_off
+      target:
+        entity_id:
+          - media_player.fire_tv
+          - media_player.roku_tv
+          - media_player.sonos_beam
+
+movie_mode_on:
+  alias: "Enable movie mode"
+  description: "Dim lights and set up for movie watching"
+  sequence:
+    - scene: scene.movie_mode
+
+movie_mode_off:
+  alias: "Disable movie mode"
+  description: "Restore lights after movie"
+  sequence:
+    - scene: scene.evening_lights

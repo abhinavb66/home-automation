@@ -1,0 +1,46 @@
+# =============================================================================
+# PACKAGE: Smart Plugs
+# Covers 2x TP-Link Kasa smart plugs.
+# Integration: Settings > Devices & Services > TP-Link Kasa Smart
+# Auto-discovered on the local network. If not found, add via IP.
+#
+# Credentials (if required by your Kasa account):
+#   username: !secret kasa_username
+#   password: !secret kasa_password
+# =============================================================================
+
+# Kasa plugs are fully UI-configurable — no YAML needed for basic setup.
+# This file tracks helpers and schedules for the plugs.
+
+input_boolean:
+  # Used to toggle plug-based lighting on/off from the dashboard
+  plug_lights_enabled:
+    name: Plug Lights Enabled
+    icon: mdi:power-plug
+
+# Example schedule helper (replaces Kasa app schedules with HA control)
+# Requires the Schedule integration (built into HA core)
+schedule:
+  plug_lights_schedule:
+    name: Plug Lights Schedule
+    monday:
+      - from: "07:00:00"
+        to: "23:00:00"
+    tuesday:
+      - from: "07:00:00"
+        to: "23:00:00"
+    wednesday:
+      - from: "07:00:00"
+        to: "23:00:00"
+    thursday:
+      - from: "07:00:00"
+        to: "23:00:00"
+    friday:
+      - from: "07:00:00"
+        to: "23:30:00"
+    saturday:
+      - from: "08:00:00"
+        to: "23:30:00"
+    sunday:
+      - from: "08:00:00"
+        to: "23:00:00"

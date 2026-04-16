@@ -1,0 +1,120 @@
+# =============================================================================
+# LOVELACE DASHBOARD
+# Main dashboard layout. Edit here or switch to UI mode in HA settings.
+# Update entity_id values to match what HA assigns after integration setup.
+# =============================================================================
+
+title: Home
+views:
+  # ---------------------------------------------------------------------------
+  - title: Overview
+    path: overview
+    icon: mdi:home
+    cards:
+      - type: entities
+        title: Quick Controls
+        entities:
+          - input_boolean.movie_mode_active
+          - input_boolean.plug_lights_enabled
+          - input_boolean.tv_lights_adjusted
+
+      - type: light
+        entity: light.hue_living_room
+        name: Living Room Lights
+
+      - type: media-control
+        entity: media_player.fire_tv
+
+      - type: media-control
+        entity: media_player.roku_tv
+
+      - type: media-control
+        entity: media_player.sonos_beam
+
+  # ---------------------------------------------------------------------------
+  - title: Lighting
+    path: lighting
+    icon: mdi:lightbulb-group
+    cards:
+      - type: light
+        entity: light.hue_living_room
+        name: Living Room
+
+      - type: light
+        entity: light.hue_led_strip_1
+        name: LED Strip 1
+
+      - type: entities
+        title: Scenes
+        entities:
+          - scene.evening_lights
+          - scene.movie_mode
+          - scene.bright_day
+          - scene.all_off
+
+      - type: entities
+        title: Current Scene
+        entities:
+          - input_select.current_lighting_scene
+
+  # ---------------------------------------------------------------------------
+  - title: Media
+    path: media
+    icon: mdi:television-play
+    cards:
+      - type: media-control
+        entity: media_player.fire_tv
+
+      - type: media-control
+        entity: media_player.roku_tv
+
+      - type: media-control
+        entity: media_player.sonos_beam
+
+  # ---------------------------------------------------------------------------
+  - title: Voice
+    path: voice
+    icon: mdi:microphone
+    cards:
+      - type: entities
+        title: Speakers
+        entities:
+          - media_player.echo_dot_1
+          - media_player.echo_dot_2
+          - media_player.sonos_beam
+
+      - type: entities
+        title: Last Announcement
+        entities:
+          - input_text.last_announcement
+
+      - type: button
+        name: Good Night
+        icon: mdi:weather-night
+        tap_action:
+          action: call-service
+          service: script.good_night
+
+      - type: button
+        name: Announce on All Speakers
+        icon: mdi:bullhorn
+        tap_action:
+          action: call-service
+          service: script.announce_on_all_speakers
+
+  # ---------------------------------------------------------------------------
+  - title: Plugs
+    path: plugs
+    icon: mdi:power-plug
+    cards:
+      - type: entities
+        title: Kasa Smart Plugs
+        entities:
+          - switch.kasa_plug_1
+          - switch.kasa_plug_2
+
+      - type: entities
+        title: Plug Schedule
+        entities:
+          - schedule.plug_lights_schedule
+          - input_boolean.plug_lights_enabled

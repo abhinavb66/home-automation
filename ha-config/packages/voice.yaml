@@ -1,0 +1,30 @@
+# =============================================================================
+# PACKAGE: Voice
+# Covers Alexa Echo Dots and Sonos Beam (Alexa built-in).
+#
+# Alexa Media Player (HACS required):
+#   1. Install HACS: https://hacs.xyz
+#   2. In HACS, search for "Alexa Media Player" and install
+#   3. Add integration: Settings > Devices & Services > Alexa Media Player
+#   4. Log in with Amazon credentials (stored in secrets.yaml)
+#
+# This gives you:
+#   - Two-way control of Echo Dots and Sonos Beam
+#   - TTS announcements via notify.alexa_media
+#   - Ability to trigger HA automations from Alexa voice commands
+# =============================================================================
+
+# Notify targets for Alexa TTS announcements
+# These are used in scripts.yaml > announce_on_all_speakers
+# Entity IDs are assigned by the Alexa Media Player integration after setup.
+# Common entity IDs (update to match what HA assigns):
+#   media_player.echo_dot_1
+#   media_player.echo_dot_2
+#   media_player.sonos_beam  (via Sonos integration, not Alexa MP)
+
+input_text:
+  # Store the last announcement message for dashboard display
+  last_announcement:
+    name: Last Announcement
+    icon: mdi:bullhorn
+    max: 255

@@ -1,0 +1,15 @@
+# Home Assistant secrets - never commit these
+ha-config/secrets.yaml
+
+# HA runtime files
+ha-config/.storage/
+ha-config/home-assistant.log
+ha-config/home-assistant_v2.db
+ha-config/home-assistant_v2.db-shm
+ha-config/home-assistant_v2.db-wal
+ha-config/__pycache__/
+ha-config/deps/
+ha-config/tts/
+
+# Docker
+.env

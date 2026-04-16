@@ -1,0 +1,31 @@
+# =============================================================================
+# PACKAGE: Media
+# Covers Fire TV (ADB), Roku TV, and Sonos Beam.
+#
+# Fire TV setup:
+#   1. Enable ADB debugging on the Fire TV (Settings > My Fire TV > Developer Options)
+#   2. Add integration: Settings > Devices & Services > Android TV Remote
+#   3. Enter the Fire TV's IP (stored in secrets.yaml)
+#
+# Roku TV setup:
+#   - Auto-discovered via Settings > Devices & Services > Roku
+#   - Enter IP if not auto-found: !secret roku_ip
+#
+# Sonos setup:
+#   - Auto-discovered via Settings > Devices & Services > Sonos
+# =============================================================================
+
+# Roku and Sonos are fully UI-configured — no YAML needed.
+# Fire TV may require manual ADB host entry if not auto-discovered.
+
+# media_player entries added here if manual config is needed:
+# media_player:
+#   - platform: androidtv
+#     name: Fire TV
+#     host: !secret firetv_ip
+
+input_boolean:
+  # Used by automations to suppress duplicate light-change triggers
+  tv_lights_adjusted:
+    name: TV Lights Adjusted
+    icon: mdi:television-ambient-light
