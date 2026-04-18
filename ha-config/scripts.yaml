@@ -29,7 +29,7 @@ announce_on_all_speakers:
 
 good_night:
   alias: "Good night routine"
-  description: "Turn off all lights and media"
+  description: "Turn off lights and TVs, stop music on speakers (Sonos stays on)"
   sequence:
     - service: light.turn_off
       target:
@@ -39,7 +39,13 @@ good_night:
         entity_id:
           - media_player.fire_tv
           - media_player.roku_tv
+    # Stop any playing music without powering the speakers off
+    - service: media_player.media_stop
+      target:
+        entity_id:
           - media_player.sonos_beam
+          - media_player.echo_dot_1
+          - media_player.echo_dot_2
 
 movie_mode_on:
   alias: "Enable movie mode"
@@ -52,3 +58,21 @@ movie_mode_off:
   description: "Restore lights after movie"
   sequence:
     - scene: scene.evening_lights
+
+start_movie_session:
+  alias: "Start movie session"
+  description: "Turn on Fire TV (if off) + set movie lighting. Sonos Beam stays on always."
+  sequence:
+    # Turn on Fire TV only if it isn't already on
+    - if:
+        - condition: state
+          entity_id: media_player.fire_tv
+          state:
+            - "off"
+            - "standby"
+            - "unavailable"
+      then:
+        - service: media_player.turn_on
+          target:
+            entity_id: media_player.fire_tv
+    - scene: scene.movie_mode

@@ -26,3 +26,4 @@ input_select:
       - Off
     initial: Bright Day
     icon: mdi:theme-light-dark
+

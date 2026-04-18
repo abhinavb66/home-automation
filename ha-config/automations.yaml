@@ -167,6 +167,140 @@
           - switch.kasa_plug_2
 
 # -----------------------------------------------------------------------------
+# HUE TAP DIAL SWITCH
+# 4 buttons + rotary dial. Replace tap_dial_device_id with the actual device_id
+# from HA (Settings > Devices & Services > Hue > Tap Dial > copy device ID).
+# You only need to change the device_id in ONE place — the anchor below.
+# -----------------------------------------------------------------------------
+
+# Button 1 — handled in the Hue app (cycles white scenes natively).
+# HA intentionally does not respond to button 1 events. If you want to
+# wire up long-press later, trigger on subtype: 1, type: long_release
+# and reference the anchor &tap_dial_device_id defined on button 2.
+
+# Button 2 — Romantic scene (short press)
+# Calls the Hue-native dynamic "Romantic" scene so color cycling is handled
+# by the Hue bridge. Update entity_id to match what HA discovers (Hue scenes
+# appear as scene.<room>_<scene_name>, e.g. scene.living_room_romantic).
+- id: tap_dial_button_2_short
+  alias: "Tap Dial | Button 2 — Romantic (Hue scene)"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: &tap_dial_device_id "REPLACE_WITH_TAP_DIAL_DEVICE_ID"
+        subtype: 2
+        type: short_release
+  action:
+    - service: scene.turn_on
+      target:
+        entity_id: scene.hue_romantic
+
+# Button 2 — Long press placeholder (wind-down)
+- id: tap_dial_button_2_long
+  alias: "Tap Dial | Button 2 — Long press (placeholder)"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        subtype: 2
+        type: long_release
+  action:
+    # TODO: wire up wind-down (gradual dim over 30 min) or another idea
+    - service: logbook.log
+      data:
+        name: Tap Dial
+        message: "Button 2 long press — not yet configured"
+
+# Button 3 — Movie mode (short press)
+- id: tap_dial_button_3_short
+  alias: "Tap Dial | Button 3 — Movie mode"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        subtype: 3
+        type: short_release
+  action:
+    - scene: scene.movie_mode
+
+# Button 3 — Long press: start full movie session (Fire TV + Sonos + lights)
+# Fire TV is only turned on if not already on (handled inside the script).
+- id: tap_dial_button_3_long
+  alias: "Tap Dial | Button 3 — Long press (start movie session)"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        subtype: 3
+        type: long_release
+  action:
+    - service: script.start_movie_session
+
+# Button 4 — All off (short press)
+- id: tap_dial_button_4_short
+  alias: "Tap Dial | Button 4 — All lights off"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        subtype: 4
+        type: short_release
+  action:
+    - scene: scene.all_off
+
+# Button 4 — Long press: full good night (lights + TVs + Sonos)
+- id: tap_dial_button_4_long
+  alias: "Tap Dial | Button 4 — Long press (good night)"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        subtype: 4
+        type: long_release
+  action:
+    - service: script.good_night
+
+# Dial — Clockwise rotation: increase brightness
+- id: tap_dial_rotate_clockwise
+  alias: "Tap Dial | Rotate clockwise — brighten"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        type: "start"
+        subtype: "clock_wise"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.hue_living_room
+      data:
+        brightness_step_pct: 10
+
+# Dial — Counter-clockwise rotation: decrease brightness
+- id: tap_dial_rotate_counter_clockwise
+  alias: "Tap Dial | Rotate counter-clockwise — dim"
+  trigger:
+    - platform: event
+      event_type: hue_event
+      event_data:
+        device_id: *tap_dial_device_id
+        type: "start"
+        subtype: "counter_clock_wise"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.hue_living_room
+      data:
+        brightness_step_pct: -10
+
+# -----------------------------------------------------------------------------
 # VOICE / ANNOUNCEMENTS
 # -----------------------------------------------------------------------------
 
