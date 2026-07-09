@@ -1,5 +1,12 @@
 # Home Automation
 
+> [!WARNING]
+> **DEPRECATED.** This repo described a planned Proxmox + HAOS VM setup that was never
+> deployed. The actual Home Assistant setup lives at
+> **[abhinavb66/home-assistant](https://github.com/abhinavb66/home-assistant)** —
+> the useful parts of this repo (scenes, movie-mode and presence automations,
+> good-night script) have been ported there.
+
 Home Assistant configuration for a Proxmox + HAOS VM setup running on an HP EliteDesk 800 G3 SFF.
 
 ## Hardware
